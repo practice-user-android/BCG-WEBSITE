@@ -1,0 +1,57 @@
+/* =====================================================================
+   INSIGHTS.CSS
+   Styles ONLY for sections that live on insights.html.
+   Loaded AFTER root.css — buttons, header, footer, card, filter chips,
+   thought/newsletter pattern are already available from root.css /
+   homepage.css conventions (chip styling duplicated minimally here
+   since insights.html doesn't load homepage.css).
+   ===================================================================== */
+
+/* ---------- Compact hero ---------- */
+.insights-hero{position:relative;min-height:52vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.insights-hero .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.insights-hero .hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,40,25,.25) 0%,rgba(8,40,25,.7) 75%,rgba(8,40,25,.92) 100%)}
+.insights-hero .hero-inner{position:relative;padding:96px 40px 68px;max-width:760px}
+.insights-hero h1{color:#fff;margin-bottom:16px}
+.insights-hero .hero-sub{color:rgba(255,255,255,.85);font-size:1.05rem}
+
+/* ---------- Filter chips (page-scoped copy of homepage pattern) ---------- */
+.insights-filter{background:var(--bg-alt);border-bottom:1px solid var(--line)}
+.insights-filter-inner{display:flex;align-items:center;gap:24px;padding:22px 40px;flex-wrap:wrap}
+.insights-filter .filter-label{font-family:var(--font-head);font-size:.85rem;color:var(--muted);letter-spacing:.05em}
+.filter-chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;font-family:var(--font-head);font-size:.84rem;font-weight:600;color:var(--ink-2);transition:all .2s}
+.chip:hover{border-color:var(--green)}
+.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* ---------- Article grid (uses root .card, laid out as a grid not a carousel) ---------- */
+.insights-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.insights-grid .card{flex:none;width:100%}
+.insights-grid .card[hidden]{display:none}
+
+/* ---------- Load more ---------- */
+.load-more-wrap{display:flex;justify-content:center;margin-top:48px}
+
+/* ---------- Newsletter band (page-scoped copy of homepage thought pattern) ---------- */
+.insights-newsletter{background:var(--ink);color:#fff;padding:100px 0;text-align:center}
+.insights-newsletter .eyebrow{color:var(--gold)}
+.insights-newsletter h2{color:#fff;max-width:600px;margin:0 auto 14px}
+.insights-newsletter p{color:rgba(255,255,255,.75);max-width:520px;margin:0 auto 32px}
+.insights-newsletter form{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;max-width:460px;margin:0 auto}
+.insights-newsletter input{flex:1;min-width:220px;padding:14px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff}
+.insights-newsletter input::placeholder{color:rgba(255,255,255,.55)}
+.insights-newsletter .nl-msg{margin-top:14px;color:var(--gold);font-size:.9rem;width:100%}
+
+/* =====================================================================
+   RESPONSIVE — insights.html only
+   ===================================================================== */
+@media (max-width:1080px){
+  .insights-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:760px){
+  .insights-hero{min-height:44vh}
+  .insights-hero .hero-inner{padding:72px 22px 52px}
+  .insights-filter-inner{padding:18px 22px}
+  .insights-grid{grid-template-columns:1fr}
+  .insights-newsletter{padding:72px 0}
+}

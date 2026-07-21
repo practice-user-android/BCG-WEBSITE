@@ -1,0 +1,185 @@
+/* =====================================================================
+   ABOUT.CSS
+   Styles ONLY for sections that live on about.html.
+   Loaded AFTER root.css — reuses tokens, buttons, header, footer,
+   .section, .section-head, .impact, .assist, .location, .careers,
+   .hero and .accordion patterns already defined in root.css /
+   homepage.css.
+   ===================================================================== */
+
+/* ---------- Hero (About variant — reuses .hero shell from homepage) ---------- */
+.about-hero{min-height:78vh}
+.about-hero .hero-inner{padding:140px 40px 110px;max-width:960px}
+
+/* ---------- 2. Company Story ---------- */
+.story{background:var(--bg);position:relative;overflow:hidden}
+.story-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.story::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(252,251,248,.92) 0%,rgba(252,251,248,.85) 100%);z-index:1}
+.story-grid{position:relative;z-index:2;max-width:640px;margin:0 auto}
+.story-body h2{margin-bottom:24px}
+.story-body .lede{font-size:1.1rem;color:var(--ink-2);margin-bottom:20px;max-width:560px}
+.story-body>p{color:var(--muted);margin-bottom:36px;max-width:560px}
+.timeline{list-style:none;border-left:1px solid var(--line);padding-left:26px;display:flex;flex-direction:column;gap:22px}
+.timeline li{position:relative}
+.timeline li::before{content:"";position:absolute;left:-32px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(199,166,75,.15)}
+.timeline strong{font-family:var(--font-head);color:var(--green);font-size:1rem;letter-spacing:.05em;display:block;margin-bottom:2px}
+.timeline span{color:var(--muted);font-size:.95rem}
+.story-media{border-radius:var(--radius-lg);overflow:hidden;aspect-ratio:4/5;box-shadow:var(--shadow)}
+.story-media img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- 3. Mission • Vision • Values ---------- */
+.mvv-section{background:var(--bg-alt)}
+.mvv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.mvv-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:40px 32px;transition:transform .3s ease,box-shadow .3s ease;position:relative;overflow:hidden}
+.mvv-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.mvv-num{font-family:var(--font-head);font-weight:800;font-size:2.5rem;color:var(--gold);opacity:.7;display:block;margin-bottom:16px}
+.mvv-card h3{font-size:1.5rem;margin-bottom:12px;color:var(--green)}
+.mvv-card p{color:var(--ink-2)}
+
+/* ---------- 4. Company at a Glance (reuses .impact block) ---------- */
+.glance{background:var(--bg);padding:100px 0}
+
+/* ---------- 5. Leadership Message ---------- */
+.leadership{background:var(--bg-alt);position:relative;overflow:hidden}
+.leadership-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.leadership::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(244,241,234,.92) 0%,rgba(244,241,234,.85) 100%);z-index:1}
+.leadership-grid{position:relative;z-index:2;max-width:640px;margin:0 auto}
+.leadership-body blockquote{margin:20px 0 32px;padding:0;border:0}
+.leadership-body blockquote p{font-family:var(--font-head);font-weight:500;font-size:clamp(1.35rem,2.2vw,1.9rem);line-height:1.35;color:var(--ink);letter-spacing:-.01em;position:relative;padding-left:28px}
+.leadership-body blockquote p::before{content:"";position:absolute;left:0;top:.55em;width:4px;height:calc(100% - 1em);background:var(--gold);border-radius:4px}
+.leader-cite{border-top:1px solid var(--line);padding-top:20px}
+.leader-name{font-family:var(--font-head);font-weight:700;color:var(--ink);font-size:1.05rem}
+.leader-role{color:var(--muted);font-size:.9rem;margin-top:2px}
+
+/* ---------- 6. Core Values ---------- */
+.values-section{background:var(--bg-alt)}
+.values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden}
+.value-item{background:#fff;padding:36px 32px;transition:background .3s ease}
+.value-item:hover{background:var(--bg)}
+.v-index{font-family:var(--font-head);font-size:.8rem;font-weight:600;letter-spacing:.15em;color:var(--gold);display:block;margin-bottom:16px}
+.value-item h3{margin-bottom:10px;color:var(--ink)}
+.value-item p{color:var(--muted);font-size:.95rem}
+
+/* ---------- 7. How We Work (reuses .assist grid + accordion) ---------- */
+.how-we-work{background:var(--bg-alt);position:relative;overflow:hidden}
+.how-we-work-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.how-we-work::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(244,241,234,.92) 0%,rgba(244,241,234,.85) 100%);z-index:1}
+.how-we-work .assist-grid{position:relative;z-index:2;max-width:640px;margin:0 auto}
+
+/* ---------- 8. Industries We Serve ---------- */
+.industries-section{background:var(--bg)}
+.industries-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.industry{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.industry:hover{transform:translateY(-4px);border-color:var(--green);box-shadow:var(--shadow)}
+.industry h3{font-size:1.05rem;margin-bottom:8px;color:var(--green)}
+.industry p{color:var(--muted);font-size:.9rem}
+
+/* ---------- 9. Our Capabilities ---------- */
+.capabilities{background:var(--ink);color:#fff;padding:120px 0}
+.capabilities h2,.capabilities .eyebrow{color:#fff}
+.capabilities .eyebrow.gold{color:var(--gold)}
+.cap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius-lg);overflow:hidden}
+.cap-card{background:var(--ink);padding:40px 32px;transition:background .3s ease}
+.cap-card:hover{background:var(--green-deep)}
+.cap-card h3{color:#fff;font-size:1.25rem;margin-bottom:10px}
+.cap-card p{color:rgba(255,255,255,.7);font-size:.95rem}
+
+/* ---------- 10. Global Presence (reuses .location) ---------- */
+.global-presence{background:var(--green-deep);position:relative;overflow:hidden}
+.global-presence-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.global-presence::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,63,38,.85) 0%,rgba(8,63,38,.7) 100%);z-index:1}
+.global-presence .location-grid{position:relative;z-index:2;max-width:640px;margin:0 auto}
+
+/* ---------- 11. Why Choose Us ---------- */
+.why-section{background:var(--bg-alt)}
+.why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px}
+.why-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);padding:40px;display:flex;flex-direction:column;gap:12px;transition:transform .3s ease,box-shadow .3s ease}
+.why-item:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.why-num{font-family:var(--font-head);font-weight:800;font-size:1rem;letter-spacing:.15em;color:var(--gold)}
+.why-item h3{font-size:1.35rem;color:var(--ink)}
+.why-item p{color:var(--muted)}
+
+/* ---------- 12. Client Success Highlights ---------- */
+.success-section{background:var(--bg)}
+.success-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.success-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;transition:transform .3s ease,box-shadow .3s ease;display:flex;flex-direction:column}
+.success-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.success-media{aspect-ratio:4/3;overflow:hidden}
+.success-media img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.success-card:hover .success-media img{transform:scale(1.05)}
+.success-card .tag{margin:24px 24px 8px}
+.success-card h3{margin:0 24px 12px;color:var(--green);font-size:1.25rem}
+.success-copy{margin:0 24px 28px;color:var(--muted);font-size:.95rem}
+
+/* ---------- 13. Careers Preview (reuses .careers block) ---------- */
+.careers-preview{padding:130px 0;position:relative;overflow:hidden}
+.careers-preview::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(252,251,248,.92) 0%,rgba(252,251,248,.85) 100%);z-index:1}
+.careers-preview .careers-inner{position:relative;z-index:2;max-width:640px;margin:0 auto}
+
+/* ---------- 14. Final CTA / Contact form ---------- */
+.final-cta{background:var(--green-deep);color:#fff;padding:120px 0;text-align:center}
+.final-cta-inner{max-width:640px;margin:0 auto}
+.final-cta h2{color:#fff;margin:8px 0 20px}
+.final-cta>.container>p,.final-cta-inner>p{color:rgba(255,255,255,.8);font-size:1.1rem;margin-bottom:36px}
+.final-cta .hero-cta{justify-content:center}
+.final-cta .btn-primary{background:var(--gold);color:var(--ink)}
+.final-cta .btn-primary:hover{background:#fff}
+
+.contact-form{display:flex;flex-direction:column;gap:14px;text-align:left}
+.contact-row{display:flex;gap:14px;flex-wrap:wrap}
+.contact-form input,.contact-form textarea{
+  flex:1;min-width:220px;padding:14px 20px;border:1px solid rgba(255,255,255,.25);
+  border-radius:16px;background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:.95rem;resize:vertical;
+}
+.contact-form input::placeholder,.contact-form textarea::placeholder{color:rgba(255,255,255,.55)}
+.contact-form input:focus,.contact-form textarea:focus{outline:2px solid var(--gold);outline-offset:2px}
+.contact-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:6px}
+.cf-msg{flex-basis:100%;font-size:.85rem;color:var(--gold);text-align:center;margin-top:4px}
+
+/* =====================================================================
+   RESPONSIVE — about-page-only section rules
+   ===================================================================== */
+
+/* Laptop */
+@media (max-width:1080px){
+  .capabilities{padding:96px 0}
+  .industries-grid{grid-template-columns:repeat(3,1fr)}
+  .mvv-grid,.cap-grid,.success-grid{gap:20px}
+}
+
+/* Tablet landscape */
+@media (max-width:960px){
+  .about-hero .hero-inner{padding:110px 32px 84px}
+  .story-grid,.leadership-grid,.how-we-work .assist-grid,.global-presence .location-grid{max-width:100%}
+  .mvv-grid{grid-template-columns:1fr;gap:16px}
+  .values-grid{grid-template-columns:repeat(2,1fr)}
+  .industries-grid{grid-template-columns:repeat(2,1fr)}
+  .cap-grid{grid-template-columns:repeat(2,1fr)}
+  .why-grid{grid-template-columns:1fr;gap:20px}
+  .success-grid{grid-template-columns:1fr;gap:24px}
+}
+
+/* Tablet portrait */
+@media (max-width:760px){
+  .about-hero{min-height:70vh}
+  .about-hero .hero-inner{padding:88px 22px 64px}
+  .capabilities,.careers-preview,.final-cta{padding:80px 0}
+  .glance{padding:64px 0}
+  .why-item,.mvv-card{padding:32px 24px}
+  .value-item{padding:28px 22px}
+  .final-cta h2{font-size:1.75rem}
+}
+
+/* Mobile large */
+@media (max-width:560px){
+  .values-grid{grid-template-columns:1fr}
+  .industries-grid,.cap-grid{grid-template-columns:1fr}
+  .timeline{padding-left:22px}
+  .timeline li::before{left:-28px}
+  .leadership-body blockquote p{padding-left:20px;font-size:1.2rem}
+  .final-cta .hero-cta{flex-direction:column;align-items:stretch}
+  .final-cta .hero-cta .btn{justify-content:center}
+}
+
+/* Cards are clickable <a> elements now — ensure pointer affordance */
+.cap-card,.success-card{cursor:pointer;display:block}

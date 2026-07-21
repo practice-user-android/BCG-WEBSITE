@@ -1,0 +1,122 @@
+.insights-head-actions{display:flex;align-items:center;gap:24px}
+
+/* =====================================================================
+   HOMEPAGE.CSS
+   Styles ONLY for sections that live on index.html (the homepage).
+   Loaded AFTER root.css — always assume root.css tokens/reset/
+   components (buttons, header, footer, card, section-head) are
+   already available.
+
+   RULE: If a class here starts appearing on another page too,
+   promote it to css/root.css (or a shared css/components/ file)
+   instead of duplicating it in that page's CSS.
+   ===================================================================== */
+
+/* Hero, and Impact/stat band now live in root.css (shared across every
+   page that uses them — homepage, about, industries, detail pages). */
+
+/* ---------- Filter band ---------- */
+.filter-band{background:var(--bg-alt);border-bottom:1px solid var(--line)}
+.filter-inner{display:flex;align-items:center;gap:24px;padding:22px 40px;flex-wrap:wrap}
+.filter-label{font-family:var(--font-head);font-size:.85rem;color:var(--muted);letter-spacing:.05em}
+.filter-chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:.85rem;font-family:var(--font-head);font-weight:500;transition:all .2s}
+.chip:hover{border-color:var(--green);color:var(--green)}
+.chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* ---------- Assistance split (accordion) ---------- */
+.assist{background:var(--bg-alt);padding:120px 0;position:relative;overflow:hidden}
+.assist-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.assist::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(252,251,248,.92) 0%,rgba(252,251,248,.85) 100%);z-index:1}
+.assist-grid{position:relative;z-index:2;max-width:640px;margin:0 auto}
+.assist-body h2{margin-bottom:32px}
+.accordion{margin-bottom:36px;border-top:1px solid var(--line)}
+.accordion details{border-bottom:1px solid var(--line);padding:20px 0}
+.accordion summary{list-style:none;cursor:pointer;font-family:var(--font-head);font-weight:600;font-size:1.05rem;display:flex;justify-content:space-between;align-items:center;color:var(--ink)}
+.accordion summary::-webkit-details-marker{display:none}
+.accordion summary::after{content:"+";font-size:1.4rem;color:var(--green);transition:transform .3s;font-weight:400}
+.accordion details[open] summary::after{content:"−"}
+.accordion details p{margin-top:14px;color:var(--muted)}
+
+/* ---------- Bento grid (featured work) ---------- */
+.bento-section{background:var(--bg)}
+.bento{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:280px;gap:20px}
+.bento-item{position:relative;border-radius:var(--radius-lg);overflow:hidden;color:#fff;display:flex;align-items:flex-end;transition:transform .35s}
+.bento-item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.bento-item::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(8,40,25,.85) 100%)}
+.bento-item:hover{transform:translateY(-4px)}
+.bento-item:hover img{transform:scale(1.06)}
+.bento-content{position:relative;z-index:2;padding:28px}
+.bento-item h3{color:#fff;max-width:420px}
+.bento-item.large{grid-row:span 2;grid-column:span 2}
+.bento-item.wide{grid-column:span 3;grid-row:span 1}
+
+/* ---------- Location highlight (India) ---------- */
+.location{background:var(--green-deep);color:#fff;padding:140px 0;position:relative;overflow:hidden}
+.location-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.location::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,63,38,.85) 0%,rgba(8,63,38,.7) 100%);z-index:1}
+.location-grid{position:relative;z-index:2;max-width:640px;margin:0 auto}
+.location h2,.location .lede{color:#fff}
+.location-body h2{margin-bottom:24px}
+.location .lede{font-size:1.1rem;color:rgba(255,255,255,.9);margin-bottom:40px}
+.location-facts{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-bottom:44px;border-top:1px solid rgba(255,255,255,.15);padding-top:32px}
+.location-facts strong{font-family:var(--font-head);font-size:2rem;color:var(--gold);display:block}
+.location-facts span{font-size:.88rem;color:rgba(255,255,255,.7);margin-top:4px;display:block}
+.location .btn-dark{background:var(--gold);color:var(--ink)}
+.location .btn-dark:hover{background:#fff}
+
+/* ---------- Careers ---------- */
+.careers{position:relative;padding:140px 0;overflow:hidden;color:var(--ink)}
+.careers-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.careers::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(252,251,248,.92) 0%,rgba(252,251,248,.85) 100%);z-index:1}
+.careers-inner{position:relative;z-index:2;max-width:640px;margin:0 auto}
+.careers-copy h2{margin:6px 0 20px}
+.careers-copy p{margin-bottom:32px;color:var(--ink-2)}
+
+/* ---------- Thought leadership / newsletter ---------- */
+.thought{background:var(--bg-alt);position:relative;overflow:hidden}
+.thought-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.thought::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(244,241,234,.92) 0%,rgba(244,241,234,.85) 100%);z-index:1}
+.thought-grid{position:relative;z-index:2;max-width:640px;margin:0 auto}
+.thought-body h2{margin-bottom:18px}
+.thought-body>p{margin-bottom:32px;color:var(--ink-2);font-size:1.05rem}
+.newsletter{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.newsletter input{flex:1;min-width:220px;padding:14px 20px;border:1px solid var(--line);border-radius:999px;background:#fff;font:inherit;font-size:.95rem}
+.newsletter input:focus{outline:2px solid var(--green);outline-offset:2px}
+.nl-msg{flex-basis:100%;font-size:.85rem;color:var(--green);margin-top:8px}
+
+
+/* =====================================================================
+   RESPONSIVE — homepage-only section rules
+   ===================================================================== */
+
+/* Laptop */
+@media (max-width:1080px){
+  .assist,.location,.careers{padding:96px 0}
+  .assist-grid,.location-grid,.thought-grid,.careers-inner{gap:56px}
+  .bento{grid-auto-rows:240px}
+}
+
+/* Tablet landscape */
+@media (max-width:960px){
+  .assist-grid,.location-grid,.thought-grid,.careers-inner{max-width:100%}
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .bento-item.large{grid-column:span 2;grid-row:span 2}
+  .bento-item.wide{grid-column:span 2}
+  .location-facts{grid-template-columns:repeat(3,1fr);gap:20px}
+}
+
+/* Tablet portrait */
+@media (max-width:760px){
+  .assist,.location,.careers{padding:80px 0}
+  .location-facts{grid-template-columns:1fr;gap:16px}
+  .location-facts li{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+  .location-facts strong{font-size:1.5rem}
+}
+
+/* Mobile large */
+@media (max-width:560px){
+  .bento{grid-template-columns:1fr;grid-auto-rows:240px}
+  .bento-item.large,.bento-item.wide{grid-column:span 1;grid-row:span 1}
+  .filter-inner{padding:18px 22px}
+}

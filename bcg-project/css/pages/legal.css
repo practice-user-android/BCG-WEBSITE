@@ -1,0 +1,38 @@
+/* =====================================================================
+   LEGAL.CSS
+   Shared styles for privacy.html, terms.html and cookies.html —
+   all three are text-heavy pages with an identical layout, so they
+   share this one stylesheet instead of three near-duplicate files.
+   Loaded AFTER root.css.
+   ===================================================================== */
+
+/* ---------- Compact title band (no image — plain, text-first) ---------- */
+.legal-hero{background:var(--ink);color:#fff;padding:120px 0 64px}
+.legal-hero .eyebrow{color:var(--gold)}
+.legal-hero h1{color:#fff;max-width:680px;margin-bottom:14px}
+.legal-hero p{color:rgba(255,255,255,.7)}
+
+/* ---------- Layout: sticky in-page nav + prose column ---------- */
+.legal-layout{display:grid;grid-template-columns:260px 1fr;gap:64px;align-items:start}
+.legal-nav{position:sticky;top:104px;display:flex;flex-direction:column;gap:4px}
+.legal-nav a{font-family:var(--font-head);font-size:.88rem;font-weight:500;color:var(--muted);padding:8px 0;border-left:2px solid var(--line);padding-left:16px;transition:color .2s,border-color .2s}
+.legal-nav a:hover,.legal-nav a.active{color:var(--green);border-color:var(--green)}
+
+.legal-body h2{font-size:1.5rem;margin:48px 0 16px}
+.legal-body h2:first-child{margin-top:0}
+.legal-body p{margin-bottom:16px;max-width:720px}
+.legal-body ul{margin:0 0 16px 20px}
+.legal-body li{margin-bottom:8px;color:var(--ink-2)}
+.legal-body .legal-section{scroll-margin-top:100px}
+
+/* =====================================================================
+   RESPONSIVE — legal pages only
+   ===================================================================== */
+@media (max-width:900px){
+  .legal-layout{grid-template-columns:1fr}
+  .legal-nav{position:static;flex-direction:row;flex-wrap:wrap;gap:8px 20px;margin-bottom:16px}
+  .legal-nav a{border-left:none;border-bottom:2px solid var(--line);padding:6px 0}
+}
+@media (max-width:760px){
+  .legal-hero{padding:88px 0 48px}
+}
